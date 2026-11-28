@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ficha Mavila 200</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Orden de trabajo de taller: una sola hoja, 4 pasos en fila, piezas dibujadas, total como ticket */
+:root{
+  --bg:#eef0f2; --paper:#ffffff; --ink:#1b232b; --muted:#5b6670; --line:#d3d8dd;
+  --accent:#e0571b; --accent-soft:#fbe3d6; --ok:#2f7d4f; --ok-soft:#dcefe3; --warn:#a1530b; --warn-soft:#f8ead7;
+  --draw:#26313b;
+  --f-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12171c; --paper:#1b2229; --ink:#e7ebee; --muted:#9aa6b0; --line:#2e3943;
+  --accent:#ff7a3d; --accent-soft:#3a2418; --ok:#6cc58f; --ok-soft:#173326; --warn:#f0a35a; --warn-soft:#3a2a17;
+  --draw:#cfd8df; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12171c; --paper:#1b2229; --ink:#e7ebee; --muted:#9aa6b0; --line:#2e3943;
+  --accent:#ff7a3d; --accent-soft:#3a2418; --ok:#6cc58f; --ok-soft:#173326; --warn:#f0a35a; --warn-soft:#3a2a17;
+  --draw:#cfd8df; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:22px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.05}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:800;letter-spacing:.01em;text-transform:uppercase}
+h2{font-size:1.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+h3{font-size:1.25rem;font-weight:700}
+p{margin:0}
+.lbl{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* cabecera tipo orden de trabajo */
+.head{background:var(--paper);border:1px solid var(--line);border-radius:6px;display:grid;grid-template-columns:1fr auto;gap:20px;padding:22px 24px;border-top:6px solid var(--accent)}
+.head .sub{color:var(--muted);margin-top:8px;max-width:60ch}
+.specs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-family:var(--f-mono);font-size:.78rem;border:1px solid var(--line);border-radius:3px;padding:3px 8px;background:var(--bg)}
+.ticket{border:2px dashed var(--line);border-radius:6px;padding:14px 18px;text-align:right;align-self:start;min-width:190px}
+.ticket .big{font-family:var(--f-display);font-weight:800;font-size:3rem;line-height:1;color:var(--accent)}
+.ticket .rest{font-family:var(--f-mono);font-size:.85rem;margin-top:6px}
+.ticket .rest b{color:var(--ok)}
+
+/* barra de presupuesto */
+.budget{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px 20px;display:grid;gap:10px}
+.bar{display:flex;height:30px;border-radius:4px;overflow:hidden;border:1px solid var(--line)}
+.bar span{display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:.72rem;color:#fff;white-space:nowrap;overflow:hidden}
+.b1{background:#3d5a73}.b2{background:var(--accent)}.b3{background:#5f7d3a}.b4{background:#7a4e8a}
+.bfree{background:repeating-linear-gradient(45deg,var(--bg),var(--bg) 6px,var(--line) 6px,var(--line) 12px);color:var(--ink)!important}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.85rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+
+/* pasos */
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:18px 20px;display:grid;gap:14px;align-content:start;min-width:0}
+.step-top{display:flex;align-items:baseline;gap:12px}
+.num{font-family:var(--f-display);font-weight:800;font-size:2.4rem;line-height:1;color:var(--accent)}
+.step-top .cost{margin-left:auto;font-family:var(--f-mono);font-size:1rem;font-weight:500;white-space:nowrap}
+.why{color:var(--muted);font-size:.95rem}
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.part{border:1px solid var(--line);border-radius:4px;padding:10px;display:grid;gap:6px;justify-items:center;text-align:center;background:var(--bg)}
+.part svg{width:72px;height:72px;color:var(--draw)}
+.part .n{font-weight:600;font-size:.88rem;line-height:1.2}
+.part .p{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+.part .p.real{color:var(--ok);font-weight:500}
+.spec{font-size:.9rem;border-left:3px solid var(--accent);padding:6px 10px;background:var(--accent-soft);border-radius:0 4px 4px 0}
+.spec b{font-weight:600}
+.risk{font-size:.88rem;color:var(--warn);background:var(--warn-soft);padding:6px 10px;border-radius:4px}
+
+/* kit de arrastre: selector de catalina */
+.gears{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gear{border:1px solid var(--line);border-radius:4px;padding:8px;text-align:center;font-size:.82rem;background:var(--bg)}
+.gear.pick{border:2px solid var(--accent);background:var(--accent-soft)}
+.gear b{display:block;font-family:var(--f-display);font-size:1.4rem}
+
+/* bloque inferior */
+.lower{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:18px 20px;display:grid;gap:12px;align-content:start;min-width:0}
+.nolist,.check{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.nolist li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:.93rem}
+.nolist li::before{content:"✕";color:var(--warn);font-weight:700}
+.check li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:.93rem;align-items:start}
+.check input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--accent)}
+.where{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:420px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500}
+td.m{font-family:var(--f-mono);white-space:nowrap}
+.foot{font-size:.82rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px}
+.tag{display:inline-block;font-family:var(--f-mono);font-size:.68rem;padding:1px 6px;border-radius:3px;vertical-align:middle}
+.tag.r{background:var(--ok-soft);color:var(--ok)}.tag.e{background:var(--warn-soft);color:var(--warn)}
+
+/* plano de la moto */
+.bike{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:18px 20px;display:grid;gap:14px}
+.bike-fig{overflow-x:auto;background:
+  linear-gradient(var(--line) 1px,transparent 1px) 0 0/24px 24px,
+  linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/24px 24px, var(--bg);
+  border:1px solid var(--line);border-radius:4px}
+.bike-fig svg{display:block;width:100%;min-width:560px;height:auto}
+.bk{fill:none;stroke:var(--draw);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.bk-f{fill:var(--paper);stroke:var(--draw);stroke-width:3;stroke-linejoin:round}
+.bk-t{fill:var(--draw);fill-opacity:.12;stroke:var(--draw);stroke-width:3;stroke-linejoin:round}
+.bk-thin{fill:none;stroke:var(--draw);stroke-width:1.6}
+.tire{fill:none;stroke:var(--draw);stroke-width:14}
+.lead{stroke:var(--ink);stroke-width:1.5;fill:none;stroke-dasharray:4 3}
+.dot{fill:var(--ink)}
+.mk text{font-family:var(--f-display);font-weight:800;font-size:17px;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.mk-1{fill:#3d5a73}.mk-2{fill:var(--accent)}.mk-3{fill:#5f7d3a}.mk-4{fill:#7a4e8a}.mk-x{fill:var(--muted)}
+.hl{fill:none;stroke-width:5;stroke-opacity:.55}
+.hl-1{stroke:#3d5a73}.hl-2{stroke:var(--accent)}.hl-3{stroke:#5f7d3a}.hl-4{stroke:#7a4e8a}
+.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.key{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:start;border:1px solid var(--line);border-radius:4px;padding:10px 12px;background:var(--bg);min-width:0}
+.key .badge{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--f-display);font-weight:800;font-size:.95rem}
+.key .badge.b1{background:#3d5a73}.key .badge.b2{background:var(--accent)}.key .badge.b3{background:#5f7d3a}.key .badge.b4{background:#7a4e8a}.key .badge.bx{background:var(--muted)}
+.key b{display:block;font-size:.95rem}
+.key span.d{font-size:.84rem;color:var(--muted);line-height:1.35;display:block}
+.key .pr{font-family:var(--f-mono);font-size:.8rem;white-space:nowrap}
+
+@media (max-width:760px){
+  .head{grid-template-columns:1fr}.ticket{text-align:left}
+  .steps,.lower{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="head">
+    <div>
+      <div class="lbl">Orden de trabajo · 27 nov 2026 · presupuesto S/ 600</div>
+      <h1>Mavila 200 · 2012</h1>
+      <p class="sub">Cuatro mejoras para que la moto respire mejor, corra más y vaya firme. Hazlas en este orden, porque cada paso necesita al anterior.</p>
+      <div class="specs">
+        <span class="chip">205 cc varillero</span>
+        <span class="chip">15 HP @ 6 000 rpm</span>
+        <span class="chip">CDI</span>
+        <span class="chip">5 cambios</span>
+        <span class="chip">120 kg</span>
+        <span class="chip">Modelo supuesto: DS 200</span>
+      </div>
+    </div>
+    <div class="ticket">
+      <div class="lbl">Total del plan</div>
+      <div class="big mono">S/ 580</div>
+      <div class="rest">de S/ 600 · sobran <b>S/ 20</b></div>
+    </div>
+  </header>
+
+  <section class="budget" aria-label="Reparto del presupuesto">
+    <div class="lbl">Cómo se reparten los S/ 600</div>
+    <div class="bar">
+      <span class="b1" style="width:15%">S/ 90</span>
+      <span class="b2" style="width:20%">S/ 120</span>
+      <span class="b3" style="width:39.2%">S/ 235</span>
+      <span class="b4" style="width:22.5%">S/ 135</span>
+      <span class="bfree" style="width:3.3%" title="S/ 20 libre"></span>
+    </div>
+    <div class="legend">
+      <span><i class="b1"></i>1 Afinamiento</span>
+      <span><i class="b2"></i>2 Alimentación</span>
+      <span><i class="b3"></i>3 Suspensión</span>
+      <span><i class="b4"></i>4 Velocidad</span>
+      <span><i class="bfree"></i>Reserva S/ 20</span>
+    </div>
+  </section>
+
+  <section class="bike" aria-label="Plano de la moto con las mejoras">
+    <div class="lbl">Plano de la moto · cada número marca dónde va la mejora</div>
+    <div class="bike-fig">
+      <svg viewBox="0 0 900 470" role="img" aria-label="Dibujo lateral de la moto con siete puntos de mejora señalados">
+        <!-- llantas -->
+        <circle class="tire" cx="230" cy="350" r="88"/>
+        <circle class="bk-thin" cx="230" cy="350" r="70"/>
+        <circle class="tire" cx="690" cy="350" r="92"/>
+        <circle class="bk-thin" cx="690" cy="350" r="74"/>
+        <g class="bk-thin" opacity=".6">
+          <path d="M230 280v140M160 350h140M180 300l100 100M180 400l100-100"/>
+          <path d="M690 276v148M616 350h148M638 298l104 104M638 402l104-104"/>
+        </g>
+        <!-- disco delantero -->
+        <circle class="bk-thin" cx="690" cy="350" r="30"/>
+        <circle class="dot" cx="230" cy="350" r="6"/><circle class="dot" cx="690" cy="350" r="6"/>
+
+        <!-- catalina trasera, piñón y cadena (4) -->
+        <circle class="hl hl-4" cx="230" cy="350" r="44"/>
+        <circle class="bk" cx="230" cy="350" r="38" stroke-dasharray="5 3"/>
+        <circle class="bk-f" cx="440" cy="322" r="13"/>
+        <path class="bk" d="M231 312 L440 309 M231 388 L440 335" stroke-dasharray="7 4" stroke-width="4"/>
+
+        <!-- basculante -->
+        <path class="bk-t" d="M418 318 L236 340 L236 360 L420 334 Z"/>
+        <circle class="bk-f" cx="425" cy="325" r="8"/>
+
+        <!-- amortiguador (3B) -->
+        <path class="hl hl-3" d="M368 196 L318 326"/>
+        <path class="bk" d="M366 200 L320 322" stroke-width="4"/>
+        <path class="bk" d="M360 222 l-18 2 m17 6 l-18 2 m17 6 l-18 2 m17 6 l-18 2 m17 6 l-18 2 m17 6 l-18 2 m17 6 l-18 2" stroke-width="2.4"/>
+
+        <!-- chasis -->
+        <path class="bk" d="M600 150 L470 205 L420 318 M600 160 L560 270 L470 300 M470 205 L360 196 L250 185" stroke-width="3.5"/>
+
+        <!-- tanque (detrás del motor) -->
+        <path class="bk-f" d="M470 200 C 480 165, 520 147, 590 145 L 602 153 C 592 180, 575 190, 560 192 L 520 192 L 470 206 Z"/>
+        <!-- caja del filtro de aire (2A) -->
+        <path class="hl hl-2" d="M386 202 h60 v58 h-60 z"/>
+        <rect class="bk-t" x="390" y="206" width="52" height="50" rx="4"/>
+        <path class="bk-thin" d="M398 214v34M406 214v34M414 214v34M422 214v34M430 214v34"/>
+
+        <!-- motor (1B) -->
+        <path class="hl hl-1" d="M450 238 h110 v96 h-110 z"/>
+        <path class="bk-t" d="M454 244 h102 l6 30 -10 56 h-90 l-10 -26 z"/>
+        <circle class="bk-thin" cx="488" cy="296" r="22"/>
+        <circle class="bk-thin" cx="488" cy="296" r="8"/>
+        <!-- cilindro -->
+        <path class="bk-f" d="M506 244 l12 -52 h46 l-6 52 z"/>
+        <path class="bk-thin" d="M514 228 h46 M517 216 h45 M520 204 h44"/>
+        <!-- bujía (1A) -->
+        <path class="bk" d="M560 196 l14 -8 m-4 -4 l10 6" stroke-width="3"/>
+        <circle class="hl hl-1" cx="572" cy="190" r="12"/>
+
+        <!-- carburador (2B) -->
+        <path class="hl hl-2" d="M444 214 h60 v34 h-60 z"/>
+        <rect class="bk-f" x="452" y="220" width="30" height="22" rx="3"/>
+        <path class="bk" d="M442 231 h10 M482 231 h22" stroke-width="3"/>
+        <path class="bk" d="M462 220 v-10 h10" stroke-width="2.5"/>
+
+        <!-- escape (no gastar) -->
+        <path class="bk" d="M562 260 C 590 300, 560 345, 470 352 L 330 352" stroke-width="5"/>
+        <path class="bk-t" d="M340 340 L 268 334 L 262 362 L 340 364 Z"/>
+
+        <!-- tanque, asiento, cola -->
+        <path class="bk-t" d="M250 182 L 470 196 C 466 206, 460 210, 450 212 L 250 196 Z"/>
+        <path class="bk" d="M250 182 L 168 176 L 176 190 L 250 196" stroke-width="3"/>
+        <path class="bk" d="M150 262 C 170 236, 290 236, 316 262" stroke-width="3"/>
+
+        <!-- horquilla (3A) -->
+        <path class="hl hl-3" d="M606 140 L 690 350"/>
+        <path class="bk" d="M598 146 L 680 348 M614 140 L 698 346" stroke-width="4"/>
+        <path class="bk" d="M634 196 L 650 190 L 690 290 L 674 296 Z" stroke-width="2.4"/>
+        <!-- manubrio, faro, guardabarro -->
+        <path class="bk" d="M592 132 L 572 112 L 548 110 M600 136 L 614 118" stroke-width="3.5"/>
+        <path class="bk-t" d="M622 150 l26 -10 l10 26 l-26 10 z"/>
+        <path class="bk" d="M616 254 C 650 236, 730 236, 764 262" stroke-width="3"/>
+
+        <!-- marcadores con líneas guía -->
+        <g>
+          <path class="lead" d="M572 178 L 600 70"/>
+          <g class="mk"><circle class="mk-1" cx="600" cy="56" r="16"/><text x="600" y="57">1A</text></g>
+          <path class="lead" d="M505 334 L 530 440"/>
+          <g class="mk"><circle class="mk-1" cx="530" cy="452" r="16"/><text x="530" y="453">1B</text></g>
+          <path class="lead" d="M414 202 L 390 90"/>
+          <g class="mk"><circle class="mk-2" cx="390" cy="76" r="16"/><text x="390" y="77">2A</text></g>
+          <path class="lead" d="M474 214 L 480 90"/>
+          <g class="mk"><circle class="mk-2" cx="480" cy="76" r="16"/><text x="480" y="77">2B</text></g>
+          <path class="lead" d="M650 245 L 800 160"/>
+          <g class="mk"><circle class="mk-3" cx="814" cy="152" r="16"/><text x="814" y="153">3A</text></g>
+          <path class="lead" d="M345 260 L 120 200"/>
+          <g class="mk"><circle class="mk-3" cx="104" cy="196" r="16"/><text x="104" y="197">3B</text></g>
+          <path class="lead" d="M330 335 L 380 440"/>
+          <g class="mk"><circle class="mk-4" cx="384" cy="452" r="16"/><text x="384" y="453">4</text></g>
+          <path class="lead" d="M268 348 L 120 430"/>
+          <g class="mk"><circle class="mk-x" cx="104" cy="438" r="16"/><text x="104" y="439">✕</text></g>
+        </g>
+      </svg>
+    </div>
+    <div class="keys">
+      <div class="key"><span class="badge b1">1A</span><span><b>Bujía</b><span class="d">Nueva, tipo DR8EA (Champion o NGK).</span></span><span class="pr">S/ 15</span></div>
+      <div class="key"><span class="badge b1">1B</span><span><b>Motor</b><span class="d">Aceite 20W50, filtro de aire nuevo, calibrar válvulas.</span></span><span class="pr">S/ 75</span></div>
+      <div class="key"><span class="badge b2">2A</span><span><b>Filtro de aire</b><span class="d">Filtro cónico de alto flujo: entra más aire.</span></span><span class="pr">S/ 20</span></div>
+      <div class="key"><span class="badge b2">2B</span><span><b>Carburador</b><span class="d">PZ30 nuevo para CG200, instalado y calibrado.</span></span><span class="pr">S/ 100</span></div>
+      <div class="key"><span class="badge b3">3A</span><span><b>Horquilla</b><span class="d">Retenes nuevos y aceite SAE 10 o 15.</span></span><span class="pr">S/ 90</span></div>
+      <div class="key"><span class="badge b3">3B</span><span><b>Amortiguador</b><span class="d">Monoshock nuevo con regulador de precarga.</span></span><span class="pr">S/ 145</span></div>
+      <div class="key"><span class="badge b4">4</span><span><b>Cadena, piñón y catalina</b><span class="d">Kit 428 con catalinas 37, 42 y 50. Empezar con la 42.</span></span><span class="pr">S/ 135</span></div>
+      <div class="key"><span class="badge bx">✕</span><span><b>Escape</b><span class="d">No tocar por ahora: mucho ruido y poca ganancia.</span></span><span class="pr">S/ 0</span></div>
+    </div>
+  </section>
+
+  <section class="steps">
+
+    <!-- 1 AFINAMIENTO -->
+    <article class="step">
+      <div class="step-top"><span class="num">1</span><h2>Afinamiento</h2><span class="cost">~S/ 90</span></div>
+      <p class="why">Recupera la fuerza que el motor perdió con los años. Es lo que más rinde por cada sol.</p>
+      <div class="parts">
+        <div class="part">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><rect x="27" y="4" width="10" height="10" rx="1.5"/><path d="M24 14h16v6H24z"/><path d="M22 20h20l-2 18H24z" fill="currentColor" fill-opacity=".12"/><path d="M25 26h14M25 32h14"/><path d="M26 38h12v12H26z"/><path d="M26 42h12M26 46h12"/><path d="M32 50v6M32 56h6"/></svg>
+          <div class="n">Bujía DR8EA Champion</div><div class="p real">S/ 15 <span class="tag r">real</span></div>
+        </div>
+        <div class="part">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="10" y="12" width="44" height="40" rx="4"/><path d="M16 18v28M22 18v28M28 18v28M34 18v28M40 18v28M46 18v28" stroke-width="2"/></svg>
+          <div class="n">Filtro de aire de cartón</div><div class="p real">S/ 18 a 20 <span class="tag r">real</span></div>
+        </div>
+        <div class="part">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M22 6h14v6H22z"/><path d="M18 12h22l6 8v36a2 2 0 0 1-2 2H18a2 2 0 0 1-2-2V14z" fill="currentColor" fill-opacity=".12"/><path d="M22 30h18v14H22z"/><path d="M46 22l8-4v10"/></svg>
+          <div class="n">Aceite 20W50 · 1 L</div><div class="p">~S/ 30 <span class="tag e">est.</span></div>
+        </div>
+        <div class="part">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M14 50l22-22"/><path d="M36 28a10 10 0 1 0 6-14l-6 6 4 4-6 6"/><circle cx="16" cy="48" r="3" fill="currentColor"/></svg>
+          <div class="n">Mano de obra: válvulas y limpieza</div><div class="p">~S/ 25 <span class="tag e">est.</span></div>
+        </div>
+      </div>
+      <p class="spec"><b>Pide en la tienda:</b> bujía DR8EA (o la que diga tu bujía actual), filtro de aire de cartón para tu modelo, aceite 20W50 para moto 4T.</p>
+    </article>
+
+    <!-- 2 ALIMENTACION -->
+    <article class="step">
+      <div class="step-top"><span class="num">2</span><h2>Alimentación</h2><span class="cost">~S/ 120</span></div>
+      <p class="why">Carburador más grande y más aire. Es la mejora que más se siente al acelerar.</p>
+      <div class="parts">
+        <div class="part">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M8 26h10v12H8z"/><path d="M18 22l36-8v36l-36-8z" fill="currentColor" fill-opacity=".12"/><path d="M26 20.5v23M34 18.7v26.6M42 17v30M50 15.2v33.6" stroke-width="2"/></svg>
+          <div class="n">Filtro cónico alto flujo</div><div class="p real">S/ 20 <span class="tag r">real</span></div>
+        </div>
+        <div class="part">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M24 8h16l-2 8H26z"/><path d="M26 16h12v6H26z"/><path d="M28 22h8v28h-8z" fill="currentColor" fill-opacity=".12"/><path d="M28 28h8M28 34h8M28 40h8"/><circle cx="32" cy="54" r="2.5" fill="currentColor"/></svg>
+          <div class="n">Juego de chicleres para calibrar</div><div class="p">~S/ 15 <span class="tag e">est.</span></div>
+        </div>
+        <div class="part">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="14" width="24" height="18" rx="3"/><path d="M6 20h10v8H6zM40 20h12v8H40z"/><path d="M18 32h20v20H18z" fill="currentColor" fill-opacity=".12"/><path d="M28 6v8M24 6h8"/><circle cx="28" cy="42" r="4"/></svg>
+          <div class="n">Carburador PZ30 completo CG200</div><div class="p real">S/ 70 <span class="tag r">real</span></div>
+        </div>
+      </div>
+      <p class="spec"><b>Pide en la tienda:</b> "carburador completo CG200 PZ30" y un filtro cónico que calce en su boca. Instalación y calibración en taller: unos S/ 15 (estimado). El mecánico lo calibra mirando el color de la bujía: debe quedar marrón claro.</p>
+      <p class="risk">Si la mezcla queda pobre (bujía blanca), el motor se calienta y se daña. Si el cable o la toma no calzan, pide al taller un adaptador antes de comprar.</p>
+    </article>
+
+    <!-- 3 SUSPENSION -->
+    <article class="step">
+      <div class="step-top"><span class="num">3</span><h2>Suspensión</h2><span class="cost">~S/ 235</span></div>
+      <p class="why">La moto deja de rebotar y se siente firme en curvas y al frenar. También es seguridad.</p>
+      <div class="parts">
+        <div class="part">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="13"/><circle cx="32" cy="32" r="17.5" stroke-width="1.5" stroke-dasharray="3 3"/></svg>
+          <div class="n">Retenes de barra (par)</div><div class="p">~S/ 30 <span class="tag e">est.</span></div>
+        </div>
+        <div class="part">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M20 4h6v30h-6zM38 4h6v30h-6z"/><path d="M18 34h10v20H18zM36 34h10v20H36z" fill="currentColor" fill-opacity=".12"/><path d="M16 12h32"/><circle cx="32" cy="54" r="6"/></svg>
+          <div class="n">Aceite de horquilla SAE 10 o 15</div><div class="p">~S/ 25 <span class="tag e">est.</span></div>
+        </div>
+        <div class="part">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="7" r="3.5"/><circle cx="32" cy="57" r="3.5"/><path d="M28 11h8v8h-8z"/><path d="M22 19l20 4-20 4 20 4-20 4 20 4-20 4 20 4"/><path d="M28 47h8v6h-8z"/></svg>
+          <div class="n">Monoshock 305 mm con regulador</div><div class="p real">S/ 145 <span class="tag r">real</span></div>
+        </div>
+        <div class="part">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M14 50l22-22"/><path d="M36 28a10 10 0 1 0 6-14l-6 6 4 4-6 6"/><circle cx="16" cy="48" r="3" fill="currentColor"/></svg>
+          <div class="n">Mano de obra horquilla y mono</div><div class="p">~S/ 35 <span class="tag e">est.</span></div>
+        </div>
+      </div>
+      <p class="spec"><b>Pide en la tienda:</b> retenes del diámetro de tu barra (mídela o lleva los viejos) y aceite de horquilla SAE 10 si la quieres suave, 15 si la quieres más dura.</p>
+      <p class="risk">Antes de comprar el monoshock, mide el tuyo de ojo a ojo. Si no mide unos 305 mm, busca otro del mismo largo: en Strada hay de S/ 140 a 170 en otros largos.</p>
+    </article>
+
+    <!-- 4 VELOCIDAD -->
+    <article class="step">
+      <div class="step-top"><span class="num">4</span><h2>Velocidad</h2><span class="cost">S/ 135</span></div>
+      <p class="why">Un kit de arrastre nuevo deja de robar fuerza. Con 3 catalinas eliges entre más punta o más arranque.</p>
+      <div class="parts">
+        <div class="part">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="40" cy="32" r="18"/><circle cx="40" cy="32" r="5"/><circle cx="12" cy="32" r="7"/><circle cx="12" cy="32" r="2"/><path d="M12 25L40 14M12 39l28 11" stroke-dasharray="3 2.5" stroke-width="3"/><circle cx="40" cy="22" r="2"/><circle cx="48.7" cy="37" r="2"/><circle cx="31.3" cy="37" r="2"/></svg>
+          <div class="n">Kit CG 428H-150L<br>37 / 42 / 50 + piñón 15</div><div class="p real">S/ 135 <span class="tag r">real</span></div>
+        </div>
+      </div>
+      <div class="gears" aria-label="Qué catalina usar">
+        <div class="gear"><b>37</b>Más punta.<br>Sale lento.</div>
+        <div class="gear pick"><b>42</b>Uso mixto.<br>Empieza aquí.</div>
+        <div class="gear"><b>50</b>Más fuerza.<br>Subidas y carga.</div>
+      </div>
+      <p class="spec"><b>Antes de comprar:</b> mira el número grabado en un eslabón de tu cadena. Si dice <b>428</b>, sirve este kit. Si dice 520, busca un kit 520 de 200 cc (S/ 95 a 175 en la misma tienda).</p>
+      <p class="risk">Con solo 15 HP, la catalina de 37 puede que no llegue a dar más velocidad y se sienta floja en subidas.</p>
+    </article>
+
+  </section>
+
+  <section class="lower">
+    <div class="box">
+      <h3>No gastes en esto (todavía)</h3>
+      <ul class="nolist">
+        <li><span><b>Escape deportivo</b> (S/ 150 a 300). Hace más ruido pero casi no da fuerza en un motor varillero, y te pueden multar.</span></li>
+        <li><span><b>CDI racing sin limitador</b> (S/ 40 a 80). Deja subir más revoluciones de lo que el motor aguanta: riesgo de romper válvulas o biela.</span></li>
+        <li><span><b>Carburador PZ30 de S/ 229</b>. El mismo tipo para CG200 cuesta S/ 70 en Strada Nitro.</span></li>
+        <li><span><b>Bujía de iridio</b> (S/ 35 a 45). Prende mejor y dura más, pero no da más potencia.</span></li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Para rectificar antes de comprar</h3>
+      <ul class="check">
+        <li><input type="checkbox" id="c1"><label for="c1">Confirmar el modelo exacto en la tarjeta de propiedad (supuse Mavila DS 200).</label></li>
+        <li><input type="checkbox" id="c2"><label for="c2">Ver si la cadena dice 428 o 520.</label></li>
+        <li><input type="checkbox" id="c3"><label for="c3">Contar los dientes del piñón y la catalina actuales.</label></li>
+        <li><input type="checkbox" id="c4"><label for="c4">Revisar si la horquilla o el amortiguador botan aceite.</label></li>
+        <li><input type="checkbox" id="c5"><label for="c5">Medir el diámetro de la barra (retenes) y el largo del monoshock de ojo a ojo.</label></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="box">
+    <h3>Dónde comprar</h3>
+    <div class="where">
+      <table>
+        <thead><tr><th>Pieza</th><th>Precio</th><th>Tienda</th></tr></thead>
+        <tbody>
+          <tr><td>Carburador completo CG200 PZ30 KIGCOL</td><td class="m">S/ 70</td><td><a href="https://nitro.strada.pe/carburador/1330-carburador-completo-cg200-pz30-kigcol.html" target="_blank" rel="noopener">Strada Nitro</a></td></tr>
+          <tr><td>Filtro de aire largo cónico</td><td class="m">S/ 20</td><td><a href="https://nitro.strada.pe/filtro/9300-1045-filtro-aire-largo-conico-bjr.html" target="_blank" rel="noopener">Strada Nitro</a></td></tr>
+          <tr><td>Monoshock 305 mm con regulador (Bross)</td><td class="m">S/ 145</td><td><a href="https://nitro.strada.pe/9-amortiguador" target="_blank" rel="noopener">Strada Nitro</a></td></tr>
+          <tr><td>Kit de arrastre CG 428H-150L, 3 catalinas + piñón 15</td><td class="m">S/ 135</td><td><a href="https://nitro.strada.pe/40-kit-arrastre" target="_blank" rel="noopener">Strada Nitro</a></td></tr>
+          <tr><td>Kits 520 para 200 cc (si tu cadena es 520)</td><td class="m">S/ 95 a 175</td><td><a href="https://nitro.strada.pe/40-kit-arrastre" target="_blank" rel="noopener">Strada Nitro</a></td></tr>
+          <tr><td>Bujía DR8EA Champion (CG y chinas)</td><td class="m">S/ 15</td><td><a href="https://nitro.strada.pe/bujia/9384-bujia-honda-cg-xl-hero-hunk-chinas-dr8ea-champion.html" target="_blank" rel="noopener">Strada Nitro</a></td></tr>
+          <tr><td>Filtro de aire de cartón (según modelo)</td><td class="m">S/ 18 a 20</td><td><a href="https://nitro.strada.pe/32-filtro" target="_blank" rel="noopener">Strada Nitro</a></td></tr>
+          <tr><td>Retenes de horquilla (según medida)</td><td class="m">S/ 10 a 40</td><td><a href="https://nitro.strada.pe/58-reten" target="_blank" rel="noopener">Strada Nitro</a></td></tr>
+          <tr><td>Aceites y mano de obra</td><td class="m">ver arriba</td><td>Taller de tu zona (precios estimados)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span><span class="tag r">real</span> precio visto en Strada Nitro el 27/11/2026</span>
+    <span><span class="tag e">est.</span> precio estimado, por confirmar</span>
+    <span>Ficha del modelo: <a href="https://www.galgo.com/pe/motos/PE205-mavila-mavila-ds-200" target="_blank" rel="noopener">Galgo</a> · <a href="https://somosmoto.pe/mavila/doble-propsito-todo-terreno/ds200-2022/Ykv/print" target="_blank" rel="noopener">SomosMoto</a></span>
+    <span>Dibujos propios; no son fotos de los productos.</span>
+  </footer>
+</div>
+</body>
+</html>
