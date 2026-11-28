@@ -127,6 +127,16 @@ td.m{font-family:var(--f-mono);white-space:nowrap}
   .steps,.lower{grid-template-columns:1fr}
 }
 .crumb{font-family:var(--f-mono);font-size:.82rem}.crumb a{text-decoration:none}.crumb a:hover{text-decoration:underline}
+.plugs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.plug{border:1px solid var(--line);border-radius:4px;padding:10px;background:var(--bg);display:grid;gap:6px;justify-items:center;text-align:center;font-size:.85rem}
+.plug svg{width:54px;height:64px}
+.plug b{font-family:var(--f-display);font-size:1.15rem}
+.plug.ok{border:2px solid var(--ok)}
+.sig{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sig li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:.93rem}
+.sig li::before{content:"!";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--warn-soft);color:var(--warn);font-weight:700;font-size:.8rem}
+.do{font-size:.9rem;border-left:3px solid var(--ok);padding:6px 10px;background:var(--ok-soft);border-radius:0 4px 4px 0}
+td.up{color:var(--ok);font-weight:600}
 </style>
 </head>
 <body>
@@ -339,6 +349,34 @@ td.m{font-family:var(--f-mono);white-space:nowrap}
       <p class="risk">Si tu NS125 es de inyección (FI), no lleva carburador: cambia este paso por una limpieza de inyector y escaneo (~S/ 50 a 70, estimado).</p>
     </article>
 
+  </section>
+
+  <section class="lower">
+    <div class="box">
+      <h3>Cómo leer la bujía (después del paso 2)</h3>
+      <p class="why">Anda 10 minutos a velocidad, apaga y saca la bujía. El color de la punta te dice si la mezcla está bien.</p>
+      <div class="plugs">
+        <div class="plug"><svg viewBox="0 0 54 64" aria-hidden="true"><rect x="20" y="2" width="14" height="10" rx="2" fill="none" stroke="var(--draw)" stroke-width="2.5"/><path d="M16 12h22v26H16z" fill="none" stroke="var(--draw)" stroke-width="2.5"/><path d="M20 38h14v12H20z" fill="#f4f2ec" stroke="var(--draw)" stroke-width="2.5"/><path d="M27 50v8h8" fill="none" stroke="var(--draw)" stroke-width="2.5"/><circle cx="27" cy="44" r="3" fill="#bbb"/></svg><b>Blanca</b>Mezcla pobre.<br>Se calienta. Subir chicler.</div>
+        <div class="plug ok"><svg viewBox="0 0 54 64" aria-hidden="true"><rect x="20" y="2" width="14" height="10" rx="2" fill="none" stroke="var(--draw)" stroke-width="2.5"/><path d="M16 12h22v26H16z" fill="none" stroke="var(--draw)" stroke-width="2.5"/><path d="M20 38h14v12H20z" fill="#b98a5a" stroke="var(--draw)" stroke-width="2.5"/><path d="M27 50v8h8" fill="none" stroke="var(--draw)" stroke-width="2.5"/><circle cx="27" cy="44" r="3" fill="#8a6040"/></svg><b>Marrón claro</b>Perfecta.<br>No toques nada.</div>
+        <div class="plug"><svg viewBox="0 0 54 64" aria-hidden="true"><rect x="20" y="2" width="14" height="10" rx="2" fill="none" stroke="var(--draw)" stroke-width="2.5"/><path d="M16 12h22v26H16z" fill="none" stroke="var(--draw)" stroke-width="2.5"/><path d="M20 38h14v12H20z" fill="#2a2a2a" stroke="var(--draw)" stroke-width="2.5"/><path d="M27 50v8h8" fill="none" stroke="var(--draw)" stroke-width="2.5"/><circle cx="27" cy="44" r="3" fill="#111"/></svg><b>Negra</b>Mezcla rica.<br>Gasta y pierde fuerza.</div>
+      </div>
+      <p class="do"><b>Regla simple:</b> si dudas entre dos chicleres, usa el más grande. Un poco rica no daña el motor; pobre sí.</p>
+    </div>
+    <div class="box">
+      <h3>Señales de que se está calentando</h3>
+      <ul class="sig">
+        <li><span><b>Pierde fuerza</b> después de 10 o 15 minutos a fondo y luego se recupera al bajar la velocidad.</span></li>
+        <li><span><b>Cascabeleo</b> (suena como piedritas) al acelerar en 4ta o 5ta.</span></li>
+        <li><span><b>Olor a aceite quemado</b> o el motor "cocina" al apagar en semáforo.</span></li>
+        <li><span><b>El ralentí sube o baja solo</b> cuando el motor está caliente.</span></li>
+        <li><span><b>El aceite baja</b> entre cambio y cambio, o sale oscuro antes de 1 500 km.</span></li>
+      </ul>
+      <p class="do"><b>Qué hacer en el momento:</b> baja a 60 o 70 km/h por 2 o 3 minutos en vez de apagar; el aire de la marcha la enfría más rápido que estar parada.</p>
+    </div>
+  </section>
+
+  <section class="steps">
+
     <!-- 3 SUSPENSION -->
     <article class="step">
       <div class="step-top"><span class="num">3</span><h2>Suspensión</h2><span class="cost">~S/ 270</span></div>
@@ -426,6 +464,43 @@ td.m{font-family:var(--f-mono);white-space:nowrap}
           <tr><td>Aceite, chicleres y mano de obra</td><td class="m">ver arriba</td><td>Taller de tu zona (precios estimados)</td></tr>
         </tbody>
       </table>
+    </div>
+  </section>
+
+  <section class="lower">
+    <div class="box">
+      <h3>Antes y después del plan</h3>
+      <div class="where">
+        <table>
+          <thead><tr><th>Qué</th><th>De fábrica</th><th>Con el plan</th></tr></thead>
+          <tbody>
+            <tr><td>Velocidad máxima</td><td class="m">95 a 100 km/h</td><td class="m up">~100 a 105 km/h</td></tr>
+            <tr><td>Vueltas del motor a 80 km/h</td><td class="m">100%</td><td class="m up">~93% (7% menos)</td></tr>
+            <tr><td>Calor a velocidad sostenida</td><td>Normal, sube si el aceite está viejo</td><td class="up">Menor: aceite nuevo, mezcla correcta, menos rpm</td></tr>
+            <tr><td>Piñón / catalina</td><td class="m">14 / 43</td><td class="m up">15 / 43</td></tr>
+            <tr><td>Suspensión trasera</td><td>Fija</td><td class="up">Con aire, se endurece para pasajero o carga</td></tr>
+            <tr><td>Salida en 1ra</td><td>Más viva</td><td>Un poco más suave</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="why">Cifras con el plan: estimadas a partir del cambio de piñón y un motor afinado. No son medidas en la moto.</p>
+    </div>
+    <div class="box">
+      <h3>Mantenimiento para que dure</h3>
+      <div class="where">
+        <table>
+          <thead><tr><th>Cada</th><th>Qué hacer</th></tr></thead>
+          <tbody>
+            <tr><td class="m">Semana</td><td>Nivel de aceite (mirilla) y presión de llantas.</td></tr>
+            <tr><td class="m">500 km</td><td>Tensar y engrasar la cadena.</td></tr>
+            <tr><td class="m">1 500 km</td><td>Cambio de aceite 20W50. Limpiar filtro de aire si andas en tierra.</td></tr>
+            <tr><td class="m">3 000 km</td><td>Revisar bujía (color) y calibración de válvulas.</td></tr>
+            <tr><td class="m">6 000 km</td><td>Filtro de aire nuevo, limpieza de carburador.</td></tr>
+            <tr><td class="m">12 000 km</td><td>Aceite de horquilla y revisar retenes.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="why">Intervalos de referencia; si tu manual Bajaj dice otro, sigue el manual.</p>
     </div>
   </section>
 
