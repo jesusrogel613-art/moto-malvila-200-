@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pulsar NS125 Velocidad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Orden de trabajo de taller: una sola hoja, 4 pasos en fila, piezas dibujadas, total como ticket */
+:root{
+  --bg:#eef0f2; --paper:#ffffff; --ink:#1b232b; --muted:#5b6670; --line:#d3d8dd;
+  --accent:#e0571b; --accent-soft:#fbe3d6; --ok:#2f7d4f; --ok-soft:#dcefe3; --warn:#a1530b; --warn-soft:#f8ead7;
+  --draw:#26313b;
+  --f-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12171c; --paper:#1b2229; --ink:#e7ebee; --muted:#9aa6b0; --line:#2e3943;
+  --accent:#ff7a3d; --accent-soft:#3a2418; --ok:#6cc58f; --ok-soft:#173326; --warn:#f0a35a; --warn-soft:#3a2a17;
+  --draw:#cfd8df; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12171c; --paper:#1b2229; --ink:#e7ebee; --muted:#9aa6b0; --line:#2e3943;
+  --accent:#ff7a3d; --accent-soft:#3a2418; --ok:#6cc58f; --ok-soft:#173326; --warn:#f0a35a; --warn-soft:#3a2a17;
+  --draw:#cfd8df; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:22px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.05}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:800;letter-spacing:.01em;text-transform:uppercase}
+h2{font-size:1.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+h3{font-size:1.25rem;font-weight:700}
+p{margin:0}
+.lbl{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* cabecera tipo orden de trabajo */
+.head{background:var(--paper);border:1px solid var(--line);border-radius:6px;display:grid;grid-template-columns:1fr auto;gap:20px;padding:22px 24px;border-top:6px solid var(--accent)}
+.head .sub{color:var(--muted);margin-top:8px;max-width:60ch}
+.specs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-family:var(--f-mono);font-size:.78rem;border:1px solid var(--line);border-radius:3px;padding:3px 8px;background:var(--bg)}
+.ticket{border:2px dashed var(--line);border-radius:6px;padding:14px 18px;text-align:right;align-self:start;min-width:190px}
+.ticket .big{font-family:var(--f-display);font-weight:800;font-size:3rem;line-height:1;color:var(--accent)}
+.ticket .rest{font-family:var(--f-mono);font-size:.85rem;margin-top:6px}
+.ticket .rest b{color:var(--ok)}
+
+/* barra de presupuesto */
+.budget{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px 20px;display:grid;gap:10px}
+.bar{display:flex;height:30px;border-radius:4px;overflow:hidden;border:1px solid var(--line)}
+.bar span{display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:.72rem;color:#fff;white-space:nowrap;overflow:hidden}
+.b1{background:#3d5a73}.b2{background:var(--accent)}.b3{background:#5f7d3a}.b4{background:#7a4e8a}
+.bfree{background:repeating-linear-gradient(45deg,var(--bg),var(--bg) 6px,var(--line) 6px,var(--line) 12px);color:var(--ink)!important}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.85rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+
+/* pasos */
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:18px 20px;display:grid;gap:14px;align-content:start;min-width:0}
+.step-top{display:flex;align-items:baseline;gap:12px}
+.num{font-family:var(--f-display);font-weight:800;font-size:2.4rem;line-height:1;color:var(--accent)}
+.step-top .cost{margin-left:auto;font-family:var(--f-mono);font-size:1rem;font-weight:500;white-space:nowrap}
+.why{color:var(--muted);font-size:.95rem}
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.part{border:1px solid var(--line);border-radius:4px;padding:10px;display:grid;gap:6px;justify-items:center;text-align:center;background:var(--bg)}
+.part svg{width:72px;height:72px;color:var(--draw)}
+.part .n{font-weight:600;font-size:.88rem;line-height:1.2}
+.part .p{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+.part .p.real{color:var(--ok);font-weight:500}
+.spec{font-size:.9rem;border-left:3px solid var(--accent);padding:6px 10px;background:var(--accent-soft);border-radius:0 4px 4px 0}
+.spec b{font-weight:600}
+.risk{font-size:.88rem;color:var(--warn);background:var(--warn-soft);padding:6px 10px;border-radius:4px}
+
+/* kit de arrastre: selector de catalina */
+.gears{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gear{border:1px solid var(--line);border-radius:4px;padding:8px;text-align:center;font-size:.82rem;background:var(--bg)}
+.gear.pick{border:2px solid var(--accent);background:var(--accent-soft)}
+.gear b{display:block;font-family:var(--f-display);font-size:1.4rem}
+
+/* bloque inferior */
+.lower{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:18px 20px;display:grid;gap:12px;align-content:start;min-width:0}
+.nolist,.check{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.nolist li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:.93rem}
+.nolist li::before{content:"✕";color:var(--warn);font-weight:700}
+.check li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:.93rem;align-items:start}
+.check input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--accent)}
+.where{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:420px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500}
+td.m{font-family:var(--f-mono);white-space:nowrap}
+.foot{font-size:.82rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px}
+.tag{display:inline-block;font-family:var(--f-mono);font-size:.68rem;padding:1px 6px;border-radius:3px;vertical-align:middle}
+.tag.r{background:var(--ok-soft);color:var(--ok)}.tag.e{background:var(--warn-soft);color:var(--warn)}
+
+/* plano de la moto */
+.bike{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:18px 20px;display:grid;gap:14px}
+.bike-fig{overflow-x:auto;background:
+  linear-gradient(var(--line) 1px,transparent 1px) 0 0/24px 24px,
+  linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/24px 24px, var(--bg);
+  border:1px solid var(--line);border-radius:4px}
+.bike-fig svg{display:block;width:100%;min-width:560px;height:auto}
+.bk{fill:none;stroke:var(--draw);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.bk-f{fill:var(--paper);stroke:var(--draw);stroke-width:3;stroke-linejoin:round}
+.bk-t{fill:var(--draw);fill-opacity:.12;stroke:var(--draw);stroke-width:3;stroke-linejoin:round}
+.bk-thin{fill:none;stroke:var(--draw);stroke-width:1.6}
+.tire{fill:none;stroke:var(--draw);stroke-width:14}
+.lead{stroke:var(--ink);stroke-width:1.5;fill:none;stroke-dasharray:4 3}
+.dot{fill:var(--ink)}
+.mk text{font-family:var(--f-display);font-weight:800;font-size:17px;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.mk-1{fill:#3d5a73}.mk-2{fill:var(--accent)}.mk-3{fill:#5f7d3a}.mk-4{fill:#7a4e8a}.mk-x{fill:var(--muted)}
+.hl{fill:none;stroke-width:5;stroke-opacity:.55}
+.hl-1{stroke:#3d5a73}.hl-2{stroke:var(--accent)}.hl-3{stroke:#5f7d3a}.hl-4{stroke:#7a4e8a}
+.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.key{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:start;border:1px solid var(--line);border-radius:4px;padding:10px 12px;background:var(--bg);min-width:0}
+.key .badge{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--f-display);font-weight:800;font-size:.95rem}
+.key .badge.b1{background:#3d5a73}.key .badge.b2{background:var(--accent)}.key .badge.b3{background:#5f7d3a}.key .badge.b4{background:#7a4e8a}.key .badge.bx{background:var(--muted)}
+.key b{display:block;font-size:.95rem}
+.key span.d{font-size:.84rem;color:var(--muted);line-height:1.35;display:block}
+.key .pr{font-family:var(--f-mono);font-size:.8rem;white-space:nowrap}
+
+@media (max-width:760px){
+  .head{grid-template-columns:1fr}.ticket{text-align:left}
+  .steps,.lower{grid-template-columns:1fr}
+}
+.crumb{font-family:var(--f-mono);font-size:.82rem}.crumb a{text-decoration:none}.crumb a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <nav class="crumb"><a href="index.html">← Proyectos de moto a futuro</a></nav>
+
+  <header class="head">
+    <div>
+      <div class="lbl">Orden de trabajo · 28 nov 2026 · presupuesto de referencia S/ 600</div>
+      <h1>Pulsar NS125</h1>
+      <p class="sub">Cuatro pasos para que la moto corra más, vaya firme y aguante velocidad sin calentarse. Hazlos en este orden: primero el motor sano y fresco, después la velocidad.</p>
+      <div class="specs">
+        <span class="chip">125 cc SOHC DTSi</span>
+        <span class="chip">~12 HP</span>
+        <span class="chip">10.8 Nm @ 6 500 rpm</span>
+        <span class="chip">Enfriada por aire</span>
+        <span class="chip">5 cambios</span>
+        <span class="chip">Vel. máx. de fábrica 95 a 100 km/h</span>
+        <span class="chip">Cadena 428H · 14 / 43</span>
+      </div>
+    </div>
+    <div class="ticket">
+      <div class="lbl">Total del plan</div>
+      <div class="big mono">S/ 550</div>
+      <div class="rest">de S/ 600 · sobran <b>S/ 50</b></div>
+    </div>
+  </header>
+
+  <section class="budget" aria-label="Reparto del presupuesto">
+    <div class="lbl">Cómo se reparten los S/ 600</div>
+    <div class="bar">
+      <span class="b1" style="width:20%">S/ 120</span>
+      <span class="b2" style="width:12.5%">S/ 75</span>
+      <span class="b3" style="width:45%">S/ 270</span>
+      <span class="b4" style="width:14.2%">S/ 85</span>
+      <span class="bfree" style="width:8.3%" title="S/ 50 libre">S/ 50</span>
+    </div>
+    <div class="legend">
+      <span><i class="b1"></i>1 Afinamiento y enfriamiento</span>
+      <span><i class="b2"></i>2 Alimentación</span>
+      <span><i class="b3"></i>3 Suspensión</span>
+      <span><i class="b4"></i>4 Velocidad</span>
+      <span><i class="bfree"></i>Reserva S/ 50</span>
+    </div>
+  </section>
+
+  <section class="bike" aria-label="Plano de la moto con las mejoras">
+    <div class="lbl">Plano de la moto · cada número marca dónde va la mejora</div>
+    <div class="bike-fig">
+      <svg viewBox="0 0 900 470" role="img" aria-label="Dibujo lateral de la Pulsar NS125 con los puntos de mejora señalados">
+        <!-- llantas -->
+        <circle class="tire" cx="230" cy="350" r="86"/>
+        <circle class="bk-thin" cx="230" cy="350" r="68"/>
+        <circle class="tire" cx="690" cy="350" r="86"/>
+        <circle class="bk-thin" cx="690" cy="350" r="68"/>
+        <!-- aros de aleación (5 rayos dobles) -->
+        <g class="bk-thin" opacity=".6">
+          <path d="M230 350 L230 284 M230 350 L293 330 M230 350 L269 404 M230 350 L191 404 M230 350 L167 330"/>
+          <path d="M690 350 L690 284 M690 350 L753 330 M690 350 L729 404 M690 350 L651 404 M690 350 L627 330"/>
+        </g>
+        <!-- disco delantero y tambor trasero -->
+        <circle class="bk-thin" cx="690" cy="350" r="34"/>
+        <circle class="bk-thin" cx="230" cy="350" r="22"/>
+        <circle class="dot" cx="230" cy="350" r="6"/><circle class="dot" cx="690" cy="350" r="6"/>
+
+        <!-- catalina trasera, piñón y cadena (4) -->
+        <circle class="hl hl-4" cx="230" cy="350" r="44"/>
+        <circle class="bk" cx="230" cy="350" r="38" stroke-dasharray="5 3"/>
+        <circle class="hl hl-4" cx="440" cy="322" r="18"/>
+        <circle class="bk-f" cx="440" cy="322" r="12"/>
+        <path class="bk" d="M231 312 L440 310 M231 388 L440 334" stroke-dasharray="7 4" stroke-width="4"/>
+
+        <!-- basculante -->
+        <path class="bk-t" d="M418 318 L236 340 L236 360 L420 334 Z"/>
+        <circle class="bk-f" cx="425" cy="325" r="8"/>
+
+        <!-- doble amortiguador trasero (3B) -->
+        <path class="hl hl-3" d="M300 200 L262 342"/>
+        <path class="bk" d="M298 204 L264 338" stroke-width="4"/>
+        <path class="bk" d="M294 226 l-16 -3 m14 9 l-16 -3 m14 9 l-16 -3 m14 9 l-16 -3 m14 9 l-16 -3 m14 9 l-16 -3 m14 9 l-16 -3" stroke-width="2.4"/>
+        <circle class="bk-f" cx="299" cy="202" r="5"/><circle class="bk-f" cx="263" cy="340" r="5"/>
+
+        <!-- chasis perimetral -->
+        <path class="bk" d="M600 150 L470 210 L420 318 M600 160 L566 262 L470 300 M470 210 L330 196 L250 186" stroke-width="3.5"/>
+
+        <!-- caja del filtro de aire (2A) -->
+        <path class="hl hl-2" d="M376 204 h62 v56 h-62 z"/>
+        <rect class="bk-t" x="380" y="208" width="54" height="48" rx="4"/>
+        <path class="bk-thin" d="M388 216v32M396 216v32M404 216v32M412 216v32M420 216v32M428 216v32"/>
+
+        <!-- motor y aletas de enfriamiento (1B) -->
+        <path class="hl hl-1" d="M448 236 h116 v100 h-116 z"/>
+        <path class="bk-t" d="M454 244 h102 l6 30 -10 56 h-90 l-10 -26 z"/>
+        <circle class="bk-thin" cx="488" cy="296" r="22"/>
+        <circle class="bk-thin" cx="488" cy="296" r="8"/>
+        <!-- cilindro inclinado con aletas -->
+        <path class="bk-f" d="M508 244 l20 -50 h44 l-12 50 z"/>
+        <path class="bk-thin" d="M518 232 h46 M523 220 h45 M527 208 h44 M531 198 h42"/>
+        <!-- bujía (1A) -->
+        <path class="bk" d="M566 194 l14 -10 m-4 -4 l10 6" stroke-width="3"/>
+        <circle class="hl hl-1" cx="578" cy="186" r="12"/>
+
+        <!-- carburador / cuerpo de aceleración (2B) -->
+        <path class="hl hl-2" d="M440 212 h66 v36 h-66 z"/>
+        <rect class="bk-f" x="450" y="219" width="32" height="22" rx="3"/>
+        <path class="bk" d="M438 230 h12 M482 230 h24" stroke-width="3"/>
+        <path class="bk" d="M462 219 v-10 h10" stroke-width="2.5"/>
+
+        <!-- escape corto bajo el motor (no gastar) -->
+        <path class="bk" d="M560 262 C 586 300, 566 350, 500 356 L 420 360" stroke-width="5"/>
+        <path class="bk-t" d="M430 346 L 352 344 L 346 372 L 430 374 Z"/>
+
+        <!-- tanque musculoso, asiento partido, cola alta -->
+        <path class="bk-f" d="M470 206 C 470 168, 520 140, 596 142 L 606 154 C 600 182, 580 198, 556 202 Z"/>
+        <path class="bk-t" d="M470 206 L 340 196 C 336 204, 340 210, 350 212 L 468 216 Z"/>
+        <path class="bk" d="M340 196 L 250 186 L 166 168 L 174 184 L 250 200 L 340 210" stroke-width="3"/>
+        <path class="bk" d="M150 262 C 172 238, 290 238, 314 262" stroke-width="3"/>
+
+        <!-- horquilla (3A) -->
+        <path class="hl hl-3" d="M606 140 L 690 350"/>
+        <path class="bk" d="M598 146 L 680 348 M614 140 L 698 346" stroke-width="4"/>
+        <path class="bk" d="M636 200 L 652 194 L 690 290 L 674 296 Z" stroke-width="2.4"/>
+        <!-- manubrio, faro, guardabarro -->
+        <path class="bk" d="M592 132 L 572 112 L 548 110 M600 136 L 614 118" stroke-width="3.5"/>
+        <path class="bk-t" d="M620 146 l30 -12 l12 28 l-30 12 z"/>
+        <path class="bk" d="M618 254 C 652 236, 728 236, 762 262" stroke-width="3"/>
+
+        <!-- marcadores con líneas guía -->
+        <g>
+          <path class="lead" d="M578 174 L 610 70"/>
+          <g class="mk"><circle class="mk-1" cx="612" cy="56" r="16"/><text x="612" y="57">1A</text></g>
+          <path class="lead" d="M520 336 L 540 440"/>
+          <g class="mk"><circle class="mk-1" cx="542" cy="452" r="16"/><text x="542" y="453">1B</text></g>
+          <path class="lead" d="M404 204 L 380 90"/>
+          <g class="mk"><circle class="mk-2" cx="380" cy="76" r="16"/><text x="380" y="77">2A</text></g>
+          <path class="lead" d="M472 212 L 480 90"/>
+          <g class="mk"><circle class="mk-2" cx="480" cy="76" r="16"/><text x="480" y="77">2B</text></g>
+          <path class="lead" d="M650 245 L 800 160"/>
+          <g class="mk"><circle class="mk-3" cx="814" cy="152" r="16"/><text x="814" y="153">3A</text></g>
+          <path class="lead" d="M284 250 L 120 196"/>
+          <g class="mk"><circle class="mk-3" cx="104" cy="192" r="16"/><text x="104" y="193">3B</text></g>
+          <path class="lead" d="M440 340 L 440 440"/>
+          <g class="mk"><circle class="mk-4" cx="440" cy="452" r="16"/><text x="440" y="453">4</text></g>
+          <path class="lead" d="M350 360 L 120 432"/>
+          <g class="mk"><circle class="mk-x" cx="104" cy="438" r="16"/><text x="104" y="439">✕</text></g>
+        </g>
+      </svg>
+    </div>
+    <div class="keys">
+      <div class="key"><span class="badge b1">1A</span><span><b>Bujía</b><span class="d">Nueva, del mismo código que la tuya (Bajaj original).</span></span><span class="pr">S/ 20</span></div>
+      <div class="key"><span class="badge b1">1B</span><span><b>Motor y aletas</b><span class="d">Aceite 20W50 semisintético, limpiar aletas, calibrar válvulas.</span></span><span class="pr">S/ 100</span></div>
+      <div class="key"><span class="badge b2">2A</span><span><b>Filtro de aire</b><span class="d">Original nuevo. Va dentro del paso 1.</span></span><span class="pr">en 1</span></div>
+      <div class="key"><span class="badge b2">2B</span><span><b>Carburador</b><span class="d">Limpieza, chicler bien calibrado y filtro de gasolina.</span></span><span class="pr">S/ 75</span></div>
+      <div class="key"><span class="badge b3">3A</span><span><b>Horquilla</b><span class="d">Retenes nuevos y aceite SAE 10 o 15.</span></span><span class="pr">S/ 90</span></div>
+      <div class="key"><span class="badge b3">3B</span><span><b>Amortiguadores</b><span class="d">Traseros con aire para Pulsar 135 (misma base).</span></span><span class="pr">S/ 180</span></div>
+      <div class="key"><span class="badge b4">4</span><span><b>Cadena, piñón y catalina</b><span class="d">Kit 428H-132, piñón 15 y catalina 43.</span></span><span class="pr">S/ 85</span></div>
+      <div class="key"><span class="badge bx">✕</span><span><b>Escape</b><span class="d">No tocar: más ruido, más calor, casi nada de fuerza.</span></span><span class="pr">S/ 0</span></div>
+    </div>
+  </section>
+
+  <section class="steps">
+
+    <!-- 1 AFINAMIENTO Y ENFRIAMIENTO -->
+    <article class="step">
+      <div class="step-top"><span class="num">1</span><h2>Afinamiento y enfriamiento</h2><span class="cost">~S/ 120</span></div>
+      <p class="why">La NS125 se enfría solo con aire y aceite. Un aceite bueno, aletas limpias y válvulas bien calibradas son lo que más baja la temperatura.</p>
+      <div class="parts">
+        <div class="part">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M22 6h14v6H22z"/><path d="M18 12h22l6 8v36a2 2 0 0 1-2 2H18a2 2 0 0 1-2-2V14z" fill="currentColor" fill-opacity=".12"/><path d="M22 30h18v14H22z"/><path d="M46 22l8-4v10"/></svg>
+          <div class="n">Aceite 20W50 semisintético 4T · 1 L</div><div class="p">~S/ 40 <span class="tag e">est.</span></div>
+        </div>
+        <div class="part">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="10" y="12" width="44" height="40" rx="4"/><path d="M16 18v28M22 18v28M28 18v28M34 18v28M40 18v28M46 18v28" stroke-width="2"/></svg>
+          <div class="n">Filtro de aire original NS125</div><div class="p">~S/ 30 <span class="tag e">est.</span></div>
+        </div>
+        <div class="part">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><rect x="27" y="4" width="10" height="10" rx="1.5"/><path d="M24 14h16v6H24z"/><path d="M22 20h20l-2 18H24z" fill="currentColor" fill-opacity=".12"/><path d="M25 26h14M25 32h14"/><path d="M26 38h12v12H26z"/><path d="M26 42h12M26 46h12"/><path d="M32 50v6M32 56h6"/></svg>
+          <div class="n">Bujía nueva (mismo código)</div><div class="p">~S/ 20 <span class="tag e">est.</span></div>
+        </div>
+        <div class="part">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M14 50l22-22"/><path d="M36 28a10 10 0 1 0 6-14l-6 6 4 4-6 6"/><circle cx="16" cy="48" r="3" fill="currentColor"/></svg>
+          <div class="n">Mano de obra: válvulas, aletas, cadena</div><div class="p">~S/ 30 <span class="tag e">est.</span></div>
+        </div>
+      </div>
+      <p class="spec"><b>Pide en la tienda:</b> aceite 20W50 4T semisintético (API SL o mejor, JASO MA), filtro de aire para Pulsar NS125 y una bujía igual a la que tiene puesta (lee el código grabado). En el taller: calibrar válvulas en frío y lavar las aletas del cilindro.</p>
+      <p class="risk">Revisa el nivel de aceite cada semana. Con aceite bajo, este motor se calienta rápido a velocidad sostenida.</p>
+    </article>
+
+    <!-- 2 ALIMENTACION -->
+    <article class="step">
+      <div class="step-top"><span class="num">2</span><h2>Alimentación</h2><span class="cost">~S/ 75</span></div>
+      <p class="why">Una mezcla bien calibrada da fuerza y mantiene el motor fresco. Si queda pobre (poca gasolina), el motor recalienta: es la causa más común.</p>
+      <div class="parts">
+        <div class="part">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="14" width="24" height="18" rx="3"/><path d="M6 20h10v8H6zM40 20h12v8H40z"/><path d="M18 32h20v20H18z" fill="currentColor" fill-opacity=".12"/><path d="M28 6v8M24 6h8"/><circle cx="28" cy="42" r="4"/></svg>
+          <div class="n">Limpieza y calibración de carburador</div><div class="p">~S/ 45 <span class="tag e">est.</span></div>
+        </div>
+        <div class="part">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M24 8h16l-2 8H26z"/><path d="M26 16h12v6H26z"/><path d="M28 22h8v28h-8z" fill="currentColor" fill-opacity=".12"/><path d="M28 28h8M28 34h8M28 40h8"/><circle cx="32" cy="54" r="2.5" fill="currentColor"/></svg>
+          <div class="n">Chicler principal (1 o 2 números arriba si hace falta)</div><div class="p">~S/ 15 <span class="tag e">est.</span></div>
+        </div>
+        <div class="part">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M6 32h12M46 32h12"/><path d="M18 22h28v20H18z" fill="currentColor" fill-opacity=".12"/><path d="M24 22v20M30 22v20M36 22v20M42 22v20" stroke-width="1.8"/></svg>
+          <div class="n">Filtro de gasolina en línea</div><div class="p">~S/ 15 <span class="tag e">est.</span></div>
+        </div>
+      </div>
+      <p class="spec"><b>Cómo saber si quedó bien:</b> el mecánico mira la bujía después de una vuelta a velocidad. Marrón claro = perfecto. Blanca = pobre, se calienta. Negra = rica, gasta y pierde fuerza.</p>
+      <p class="risk">Si tu NS125 es de inyección (FI), no lleva carburador: cambia este paso por una limpieza de inyector y escaneo (~S/ 50 a 70, estimado).</p>
+    </article>
+
+    <!-- 3 SUSPENSION -->
+    <article class="step">
+      <div class="step-top"><span class="num">3</span><h2>Suspensión</h2><span class="cost">~S/ 270</span></div>
+      <p class="why">A más velocidad, más importa que la moto no rebote ni flote. Adelante retenes y aceite nuevos; atrás amortiguadores con aire que puedes endurecer.</p>
+      <div class="parts">
+        <div class="part">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="13"/><circle cx="32" cy="32" r="17.5" stroke-width="1.5" stroke-dasharray="3 3"/></svg>
+          <div class="n">Retenes de barra (par)</div><div class="p">~S/ 30 <span class="tag e">est.</span></div>
+        </div>
+        <div class="part">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M20 4h6v30h-6zM38 4h6v30h-6z"/><path d="M18 34h10v20H18zM36 34h10v20H36z" fill="currentColor" fill-opacity=".12"/><path d="M16 12h32"/><circle cx="32" cy="54" r="6"/></svg>
+          <div class="n">Aceite de horquilla SAE 10 o 15</div><div class="p">~S/ 25 <span class="tag e">est.</span></div>
+        </div>
+        <div class="part">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="7" r="3.5"/><circle cx="20" cy="57" r="3.5"/><path d="M16 11h8v8h-8z"/><path d="M12 19l16 4-16 4 16 4-16 4 16 4-16 4 16 4"/><path d="M16 47h8v6h-8z"/><circle cx="44" cy="7" r="3.5"/><circle cx="44" cy="57" r="3.5"/><path d="M40 11h8v8h-8z"/><path d="M36 19l16 4-16 4 16 4-16 4 16 4-16 4 16 4"/><path d="M40 47h8v6h-8z"/></svg>
+          <div class="n">Amortiguador trasero con aire Pulsar 135 (GDM)</div><div class="p real">S/ 180 <span class="tag r">real</span></div>
+        </div>
+        <div class="part">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M14 50l22-22"/><path d="M36 28a10 10 0 1 0 6-14l-6 6 4 4-6 6"/><circle cx="16" cy="48" r="3" fill="currentColor"/></svg>
+          <div class="n">Mano de obra horquilla y amortiguadores</div><div class="p">~S/ 35 <span class="tag e">est.</span></div>
+        </div>
+      </div>
+      <p class="spec"><b>Pide en la tienda:</b> retenes del diámetro de tu barra (lleva los viejos) y aceite SAE 15 si quieres la horquilla más firme a velocidad. Los amortiguadores de Pulsar 135 calzan en la NS125 en la mayoría de casos, pero mide el tuyo de ojo a ojo antes.</p>
+      <p class="risk">La página no dice si los S/ 180 son por el par o por uno. Si es por uno, el par sale S/ 360 y te pasas: en ese caso cambia solo retenes y aceite adelante, y deja los traseros para después.</p>
+    </article>
+
+    <!-- 4 VELOCIDAD -->
+    <article class="step">
+      <div class="step-top"><span class="num">4</span><h2>Velocidad</h2><span class="cost">S/ 85</span></div>
+      <p class="why">Subir el piñón de 14 a 15 dientes alarga cada cambio un 7%. A la misma velocidad el motor gira menos, así que se calienta menos y llega un poco más arriba.</p>
+      <div class="parts">
+        <div class="part">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="40" cy="32" r="18"/><circle cx="40" cy="32" r="5"/><circle cx="12" cy="32" r="7"/><circle cx="12" cy="32" r="2"/><path d="M12 25L40 14M12 39l28 11" stroke-dasharray="3 2.5" stroke-width="3"/><circle cx="40" cy="22" r="2"/><circle cx="48.7" cy="37" r="2"/><circle cx="31.3" cy="37" r="2"/></svg>
+          <div class="n">Kit Pulsar 135 428H-132<br>catalina 43 + piñón 15 (SFX cromado)</div><div class="p real">S/ 85 <span class="tag r">real</span></div>
+        </div>
+      </div>
+      <div class="gears" aria-label="Qué piñón usar">
+        <div class="gear"><b>14</b>De fábrica.<br>Más arranque.</div>
+        <div class="gear pick"><b>15</b>Más punta y crucero.<br>Empieza aquí.</div>
+        <div class="gear"><b>16</b>No conviene.<br>12 HP no lo jalan.</div>
+      </div>
+      <p class="spec"><b>Qué esperar:</b> a 80 km/h el motor gira unas 7% menos vueltas. La punta puede subir de 3 a 5 km/h si el motor está sano (pasos 1 y 2). Sale un poco más suave en primera.</p>
+      <p class="risk">Si llevas pasajero o subes mucha pendiente, el piñón 15 se siente flojo en 5ta. Guarda el piñón 14 viejo por si quieres volver.</p>
+    </article>
+
+  </section>
+
+  <section class="lower">
+    <div class="box">
+      <h3>No gastes en esto (todavía)</h3>
+      <ul class="nolist">
+        <li><span><b>Filtro cónico sin recalibrar</b>. Entra más aire, la mezcla queda pobre y el motor se recalienta. Solo con chicler nuevo y prueba de bujía.</span></li>
+        <li><span><b>Escape deportivo</b> (S/ 150 a 300). Más ruido y más calor, casi sin ganancia en un 125, y te pueden multar.</span></li>
+        <li><span><b>Enfriador de aceite o "radiador"</b>. La NS125 no lo trae; los kits genéricos cuestan y pueden fugar. Con aceite bueno y mezcla correcta no hace falta.</span></li>
+        <li><span><b>CDI o ECU racing</b>. Sube revoluciones de más: el motor se calienta y se puede romper.</span></li>
+        <li><span><b>Kit de cilindro más grande</b>. Es lo único que da mucha más velocidad, pero cuesta más que todo este plan y quita garantía.</span></li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Para mantener velocidad sin calentar</h3>
+      <ul class="check">
+        <li><input type="checkbox" id="h1"><label for="h1">Crucero entre 75 y 85 km/h. A fondo por más de 10 minutos seguidos, el aire no alcanza a enfriar.</label></li>
+        <li><input type="checkbox" id="h2"><label for="h2">Gasolina de 95 octanos, como pide la ficha.</label></li>
+        <li><input type="checkbox" id="h3"><label for="h3">Cadena tensada y engrasada cada 500 km (una cadena seca roba fuerza).</label></li>
+        <li><input type="checkbox" id="h4"><label for="h4">Llantas a la presión del manual: bajas, frenan la moto.</label></li>
+        <li><input type="checkbox" id="h5"><label for="h5">Ver en la tarjeta si tu NS125 es carburada o FI.</label></li>
+        <li><input type="checkbox" id="h6"><label for="h6">Medir los amortiguadores traseros de ojo a ojo y confirmar si el precio es por par.</label></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="box">
+    <h3>Dónde comprar</h3>
+    <div class="where">
+      <table>
+        <thead><tr><th>Pieza</th><th>Precio</th><th>Tienda</th></tr></thead>
+        <tbody>
+          <tr><td>Kit arrastre Pulsar 135 428H-132, 43T/15T cromado SFX</td><td class="m">S/ 85</td><td><a href="https://nitro.strada.pe/kit-arrastre/7293-kit-arrastre-pulsar135-428h-132-43t-15t-cromado-premiun-sfx.html" target="_blank" rel="noopener">Strada Nitro</a></td></tr>
+          <tr><td>Kit arrastre Pulsar 135 428H-132L 43T/15T OEM GDMR (alternativa)</td><td class="m">S/ 95</td><td><a href="https://nitro.strada.pe/kit-arrastre/3345-kit-arrastre-428h-132l-43t-15t-pulsar-135-oem-gdmr.html" target="_blank" rel="noopener">Strada Nitro</a></td></tr>
+          <tr><td>Amortiguador posterior con aire Pulsar 135 GDM</td><td class="m">S/ 180</td><td><a href="https://nitro.strada.pe/9-amortiguador" target="_blank" rel="noopener">Strada Nitro</a></td></tr>
+          <tr><td>Amortiguador posterior Pulsar 180, 320 mm GDM (si el tuyo mide 320)</td><td class="m">S/ 185</td><td><a href="https://nitro.strada.pe/amortiguador/6677-amortiguador-post-pulsar-180-320mm-gdm.html" target="_blank" rel="noopener">Strada Nitro</a></td></tr>
+          <tr><td>Retenes de horquilla (según medida)</td><td class="m">S/ 10 a 40</td><td><a href="https://nitro.strada.pe/58-reten" target="_blank" rel="noopener">Strada Nitro</a></td></tr>
+          <tr><td>Filtros de aire por modelo</td><td class="m">consultar</td><td><a href="https://nitro.strada.pe/32-filtro" target="_blank" rel="noopener">Strada Nitro</a></td></tr>
+          <tr><td>Repuestos Bajaj originales</td><td class="m">consultar</td><td><a href="https://peru.globalbajaj.com/Brands/Pulsar/Pulsar-NS-125" target="_blank" rel="noopener">Bajaj Perú (Global)</a> o concesionario</td></tr>
+          <tr><td>Aceite, chicleres y mano de obra</td><td class="m">ver arriba</td><td>Taller de tu zona (precios estimados)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span><span class="tag r">real</span> precio visto en Strada Nitro el 28/11/2026</span>
+    <span><span class="tag e">est.</span> precio estimado, por confirmar</span>
+    <span>Ficha del modelo: <a href="https://somosmoto.pe/bajaj-pulsar/naked/ns125-2022/mBB/print" target="_blank" rel="noopener">SomosMoto</a> · <a href="https://www.galgo.com/pe/motos/PE126-bajaj-pulsar-125-ns" target="_blank" rel="noopener">Galgo</a></span>
+    <span>Kit compartido NS125 / Pulsar 135: <a href="https://mundimotosllanos.com/producto/kit-arrastre-pulsar-135-ns-125-discover-st-choho/" target="_blank" rel="noopener">referencia</a></span>
+    <span>Dibujos propios; no son fotos de los productos.</span>
+  </footer>
+</div>
+</body>
+</html>

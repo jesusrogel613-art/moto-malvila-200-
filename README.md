@@ -1,3 +1,6 @@
-# Ficha Mavila 200
+# Proyectos de moto a futuro
 
-Plan de mejoras de la moto (S/ 600) con plano. Sitio estático: `index.html`.
+Fichas de mejoras de moto (presupuesto de referencia S/ 600) con plano. Sitio estático:
+- `index.html`: portada con las fichas
+- `mavila-ds200.html`: Mavila 200 2012
+- `pulsar-ns125.html`: Bajaj Pulsar NS125 (velocidad sin recalentar)
